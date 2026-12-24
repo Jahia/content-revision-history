@@ -6,7 +6,7 @@ import {
 } from '@jahia/moonstone';
 
 import {DELETE_SITE_SETTINGS, GET_SITE_SETTINGS, SAVE_SITE_SETTINGS} from './SiteSettings.gql';
-import styles from './SiteSettings.css';
+import styles from './SiteSettings.module.css';
 
 /**
  * Per-site revision capture settings.

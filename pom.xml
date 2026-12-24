@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.jahia.modules</groupId>
         <artifactId>jahia-modules</artifactId>
-        <version>8.2.3.2</version>
+        <version>8.2.3.11</version>
     </parent>
 
     <groupId>org.jahia.support</groupId>
@@ -48,7 +48,7 @@
              of a released artifact and points at a directory no customer has. Blank is the whole
              fix: dev-mode source mounting is a local convenience, not something to publish. -->
         <sourcesRoot></sourcesRoot>
-        <jahia-depends>default,siteSettings,graphql-dxm-provider</jahia-depends>
+        <jahia-depends>default,siteSettings,graphql-dxm-provider,app-shell=4.1</jahia-depends>
         <jahia-module-type>module</jahia-module-type>
         <!-- No Spring, no blueprint extender: this is a plain OSGi module and its one code
              extension point is a Declarative Services component. The blueprint route needed an
@@ -186,28 +186,27 @@
                 </configuration>
                 <executions>
                     <execution>
-                        <id>install-node-and-yarn</id>
-                        <goals><goal>install-node-and-yarn</goal></goals>
+                        <id>install-node-and-corepack</id>
+                        <goals><goal>install-node-and-corepack</goal></goals>
                         <phase>generate-resources</phase>
                         <configuration>
                             <nodeVersion>v22.20.0</nodeVersion>
-                            <yarnVersion>v1.22.21</yarnVersion>
                         </configuration>
                     </execution>
                     <execution>
                         <id>yarn-install</id>
-                        <goals><goal>yarn</goal></goals>
+                        <goals><goal>corepack</goal></goals>
                         <phase>generate-resources</phase>
                         <configuration>
-                            <arguments>install</arguments>
+                            <arguments>yarn install</arguments>
                         </configuration>
                     </execution>
                     <execution>
                         <id>yarn-build</id>
-                        <goals><goal>yarn</goal></goals>
+                        <goals><goal>corepack</goal></goals>
                         <phase>generate-resources</phase>
                         <configuration>
-                            <arguments>build:production</arguments>
+                            <arguments>yarn build</arguments>
                         </configuration>
                     </execution>
                 </executions>

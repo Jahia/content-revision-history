@@ -13,6 +13,10 @@ bash ci.build.sh      # build the test image + stage ../target/*-SNAPSHOT.jar in
 bash ci.startup.sh    # boot jahia + cypress, run specs, exit with the suite status
 ```
 
+Run the suite on Jahia 8.2.3.x (8.2.3.11 or later): set `JAHIA_IMAGE` to such an image. On the Jahia
+8.2.4.0 snapshot of December 2026, the `content-versioning` module cannot store a text of more than
+32,700 characters on the embedded Derby database, so the OVERSIZE test of spec 02 fails there.
+
 Re-run `ci.build.sh` after **any** change under `tests/`, or your change never reaches the
 container.
 

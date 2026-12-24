@@ -8,7 +8,7 @@ as it was published.
 
 | | |
 |---|---|
-| Jahia | 8.2.3.2 or later |
+| Jahia | 8.2.3.11 or later |
 | Java | 11 |
 | Dependencies | none beyond the platform: no third-party libraries, no external service |
 
