@@ -19,7 +19,7 @@
     "@apollo/client": "^3.8.2",
     "@jahia/moonstone": "^2.21.1",
     "graphql": "^15.11.0",
-    "graphql-tag": "^2.12.6"
+    "graphql-tag": "^2.13.0"
   },
   "resolutions": {
     "serialize-javascript": "^7.1.3",
