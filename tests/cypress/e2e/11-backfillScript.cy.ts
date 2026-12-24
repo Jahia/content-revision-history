@@ -40,6 +40,8 @@ describe('The shipped backfill script runs to completion', () => {
     const scriptFixture = 'backfill-revision-snapshots.groovy';
 
     const historyRoot = `/sites/${siteKey}/contents/revision-history`;
+    // Above the 1 s the module keeps between two capture attempts of a page and language
+    const captureRateLimitGraceMs = 1200;
     let pageUuid = '';
 
     const snapshotCount = (): Cypress.Chainable<number> =>
@@ -139,6 +141,14 @@ describe('The shipped backfill script runs to completion', () => {
 
         publishAndWaitJobEnding(pagePath, [language]);
         waitForSnapshots(1);
+
+        // The module refuses a capture attempt that follows the previous one of the same page and
+        // language by less than 1 s (MIN_CAPTURE_INTERVAL_MILLIS). When the first snapshot is
+        // already stored at the first poll above, the second publish comes inside that second: its
+        // capture is RATE_LIMITED and the second snapshot never arrives. Pace the two publishes
+        // apart, as specs 01 and 03 do.
+        // eslint-disable-next-line cypress/no-unnecessary-waiting -- see captureRateLimitGraceMs
+        cy.wait(captureRateLimitGraceMs);
 
         // A second, materially different version, so the page has real history for the gate to
         // validate against rather than a single snapshot.
